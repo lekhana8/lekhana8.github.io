@@ -134,7 +134,8 @@ export function browserChecks({ builds, everyPage, open, settled, showLazyPictur
         const before = await top();
         // Chromium ignores a key pressed after the page has stopped but before it reports
         // "scrollend", so wait for that report and not only for the page to look still.
-        await page.evaluate(() => { window.ended = new Promise((done) => addEventListener('scrollend', () => done(true), { once: true })); });
+        // Listen while the event is on its way down: on a busy machine, Lenis stops it there.
+        await page.evaluate(() => { window.ended = new Promise((done) => addEventListener('scrollend', () => done(true), { once: true, capture: true })); });
         await page.keyboard.press(key);
         const ended = await page.evaluate(() => Promise.race([window.ended, new Promise((done) => setTimeout(done, 10000))]));
         if (!ended) problems.push(`${where} ${key} does not finish a scroll within 10 seconds`);

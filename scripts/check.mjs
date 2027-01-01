@@ -81,12 +81,15 @@ const pool = async (queue, size) => {
 };
 
 // The checks only read, so several run side by side. Those that build the site
-// again take turns, and Lighthouse runs alone because it measures speed.
+// again take turns, and Lighthouse runs alone because it measures speed. Scrolling
+// runs alone too: now and then, a browser busy with other pages ignores a key.
 await pool(wanted(pageChecks(shared)), 1);
+const { scrolling, ...others } = browserChecks(shared);
 await Promise.all([
-  pool(wanted({ ...browserChecks(shared), ...postChecks(shared) }), 3),
+  pool(wanted({ ...others, ...postChecks(shared) }), 3),
   pool(wanted(buildChecks(shared)), 1),
 ]);
+await pool(wanted({ scrolling }), 1);
 await browser.close();
 await pool(wanted(lighthouseChecks(shared)), 1);
 builds.forEach((b) => b.close());
