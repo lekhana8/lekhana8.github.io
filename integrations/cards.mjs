@@ -73,10 +73,11 @@ ${colors}${await read('src/styles/og-card.css')}`;
   const posts = (await readPostFiles(root)).filter((p) => p.data && (!p.data.draft || drafts)).map((p) => ({ ...p, id: p.slug, data: { ...p.data, date: String(p.data.date) } }));
   for (const [i, post] of posts.sort(newestFirst).entries()) {
     const { cover } = post.data;
+    const words = post.data.shortTitle ?? post.data.title;
     const file = cover && join(dirname(post.file), cover);
     const svg = cover?.endsWith('.svg') && (await readFile(file, 'utf8'));
     const picture = svg && followsColors(svg) ? placeDrawing(svg, '') : cover && `<img alt="" src="data:${mime[cover.split('.').pop()]};base64,${(await readFile(file)).toString('base64')}">`;
-    images.push({ card: post.slug, body: cover ? `<main class="post"><div class="words">${title(post.data.title)}${by}</div><div class="cover ${toneAt(i)}">${picture}</div></main>` : plain(post.data.title, toneAt(i)) });
+    images.push({ card: post.slug, body: cover ? `<main class="post"><div class="words">${title(words)}${by}</div><div class="cover ${toneAt(i)}">${picture}</div></main>` : plain(words, toneAt(i)) });
   }
 
   const jobs = images.map(({ card, body }) => {

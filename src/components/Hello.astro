@@ -1,6 +1,6 @@
 ---
 import { emailLink, getLabels, getProfile, getToy } from '../lib/content';
-import { getPosts, postPath } from '../lib/posts';
+import { getPosts, postPath, shortTitle } from '../lib/posts';
 import Mark from './Mark.astro';
 import Toy from './Toy.astro';
 const { hello } = await getProfile();
@@ -27,7 +27,7 @@ const greet = `{const e=document.querySelector('[data-greetings]'),h=new Date().
       )}
       {newest && hello.newest && (
         <p class="newest">
-          <span data-greetings={hello.greetings && JSON.stringify(hello.greetings)}>{hello.newest}</span>{' '}<a class="text-link" href={postPath(newest)}>{newest.data.title}</a>
+          <span data-greetings={hello.greetings && JSON.stringify(hello.greetings)}>{hello.newest}</span>{' '}<a class="text-link" href={postPath(newest)}>{shortTitle(newest)}</a>
         </p>
       )}
       {newest && hello.newest && hello.greetings && <script is:inline set:html={greet} />}

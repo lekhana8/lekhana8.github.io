@@ -18,7 +18,9 @@ const fullDate = z.preprocess(
 const posts = defineCollection({
   loader: glob({ pattern: '*/index.md', base: './src/content/posts', generateId: ({ entry }) => entry.split('/')[0] }),
   schema: z.strictObject({
-      title: z.string().max(59).transform(typeset),
+      title: z.string().max(90).transform(typeset),
+      /** Needed when the title is over 59. integrations/post-rules.mjs checks that. */
+      shortTitle: z.string().max(59).transform(typeset).optional(),
       summary: z.string().max(154).transform(typeset),
       promise: z.string().transform(typeset).optional(),
       date: fullDate,

@@ -15,6 +15,8 @@ export function pageChecks({ builds, external }) {
     const problems = [];
     for (const { dist, docs, pages, label, posts } of builds) {
       const seen = { title: new Map(), description: new Map() };
+      const newest = docs.get('/').querySelector('.newest a');
+      if (newest && posts.length && plain(newest.text) !== plain(posts[0].data.shortTitle ?? posts[0].data.title)) problems.push(`${label}/ names the newest post "${newest.text}"`);
       for (const route of pages) {
         const say = (text) => problems.push(`${label}${route} ${text}`);
         const doc = docs.get(route);
@@ -51,7 +53,9 @@ export function pageChecks({ builds, external }) {
           continue;
         }
         const { data } = post;
-        const wanted = { 'og:type': 'article', 'article:published_time': String(data.date), 'article:modified_time': data.updated && String(data.updated), 'og:description': data.summary, robots: data.draft ? 'noindex' : undefined };
+        const short = data.shortTitle ?? data.title;
+        if (plain(title) !== plain(short)) say(`has the title "${title}", not "${short}"`);
+        const wanted = { 'og:type': 'article', 'og:title': short, 'twitter:title': short, 'article:published_time': String(data.date), 'article:modified_time': data.updated && String(data.updated), 'og:description': data.summary, robots: data.draft ? 'noindex' : undefined };
         for (const [key, value] of Object.entries(wanted)) if ((value === undefined ? meta(key) : plain(meta(key))) !== (value && plain(value))) say(`${key} is ${meta(key)}, not ${value}`);
         if (!meta('og:image')?.endsWith(`/og/${post.slug}.png`)) say('does not use its own sharing image');
         let ld;

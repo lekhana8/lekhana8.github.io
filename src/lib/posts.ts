@@ -16,6 +16,9 @@ export async function getPosts(): Promise<Post[]> {
 
 export const postPath = (post: Post) => `/writing/${post.id}/`;
 
+/** For search results, shared links and the line in the hello, where a long title would be cut. */
+export const shortTitle = (post: Post) => post.data.shortTitle ?? post.data.title;
+
 export const coverTone = (post: Post, posts: Post[]) => toneAt(posts.findIndex((p) => p.id === post.id));
 
 /** The chosen next post if it is published, otherwise the next older one. The oldest leads to the newest. */

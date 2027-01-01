@@ -32,7 +32,8 @@ For pictures, open the new folder, then choose **Add file** and **Upload files**
 
 | Line | Needed? | What to write |
 |---|---|---|
-| `title` | Yes | Under 60 characters |
+| `title` | Yes | Up to 90 characters |
+| `shortTitle` | When the title has 60 characters or more | Under 60 characters. Search results, shared links, the sharing picture and the "Newest post" line on the home page show it. Everywhere else shows the full title |
 | `summary` | Yes | Under 155 characters. Search results and shared links show it |
 | `date` | Yes | Year-month-day. Newest posts come first |
 | `promise` | No | Up to 20 words for the home page, in place of the summary |

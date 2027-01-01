@@ -104,7 +104,7 @@ const postMarkdown = {
 
 export const postProcessor = satteri({ features: { directive: true }, mdastPlugins: [postMarkdown] });
 
-const fields = ['title', 'summary', 'promise', 'date', 'order', 'updated', 'cover', 'coverAlt', 'coverCaption', 'next', 'canonical', 'firstPublished', 'draft'];
+const fields = ['title', 'shortTitle', 'summary', 'promise', 'date', 'order', 'updated', 'cover', 'coverAlt', 'coverCaption', 'next', 'canonical', 'firstPublished', 'draft'];
 const slugPattern = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 function isRealDate(value) {
@@ -162,11 +162,16 @@ export async function findPostProblems(root, reservedSlugs = []) {
     if (typeof data !== 'object' || Array.isArray(data)) { say('The fields at the top must be written as "name: value", one on each line'); continue; }
 
     for (const key of Object.keys(data)) if (!fields.includes(key)) say(`"${key}" is not a field. The fields are ${fields.join(', ')}`);
-    for (const [key, limit] of [['title', 60], ['summary', 155]]) {
+    for (const [key, limit] of [['title', 91], ['summary', 155]]) {
       const value = data[key];
       if (typeof value !== 'string' || !value.trim()) say(`Add a ${key} at the top, such as "${key}: ..."${value == null ? '' : '. If it is only a number, put it in quotes'}`);
       else if (value.length >= limit) say(`The ${key} has ${value.length} characters. Keep it under ${limit}`);
     }
+    if (data.shortTitle != null) {
+      if (typeof data.shortTitle !== 'string' || !data.shortTitle.trim()) say('The shortTitle must be a line of text, or be left out. If it is only a number, put it in quotes');
+      else if (data.shortTitle.length >= 60) say(`The shortTitle has ${data.shortTitle.length} characters. Keep it under 60`);
+    } else if (typeof data.title === 'string' && data.title.length >= 60 && data.title.length <= 90)
+      say(`The title has ${data.title.length} characters, and search results cut a title at about 60. Keep the title, and add a shorter one for search results and shared links under it, such as "shortTitle: ..."`);
     if (data.date == null) say('Add a date at the top, written as year-month-day, such as "date: 2027-01-05"');
     else if (!isRealDate(data.date)) say(`The date "${data.date}" is not a real date written as year-month-day, such as 2027-01-05`);
     if (data.updated != null) {

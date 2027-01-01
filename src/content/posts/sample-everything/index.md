@@ -1,5 +1,6 @@
 ---
-title: "Sample post: everything a post can hold"
+title: "Sample post: everything a post can hold, with a title too long for search results"
+shortTitle: "Sample post: everything a post can hold"
 summary: A sample for testing. It uses every element a post can have, and it is long enough to scroll.
 date: 2026-12-30
 cover: ./cover.svg

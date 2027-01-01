@@ -7,7 +7,7 @@ import Picture from '../../components/Picture.astro';
 import PostEntry from '../../components/PostEntry.astro';
 import PostMeta from '../../components/PostMeta.astro';
 import { getLabels, getProfile, getWritingPage } from '../../lib/content';
-import { coverTone, getNextPost, getPosts, postPath } from '../../lib/posts';
+import { coverTone, getNextPost, getPosts, postPath, shortTitle } from '../../lib/posts';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -34,7 +34,7 @@ const data = {
   mainEntityOfPage: address,
 };
 ---
-<Base title={title} description={summary} card={post.id} cardAlt={`${title}, by ${name}`} canonical={canonical} article={{ published: date, modified: updated }} data={data} noindex={draft} drawAfter="post-header">
+<Base title={shortTitle(post)} description={summary} card={post.id} cardAlt={`${shortTitle(post)}, by ${name}`} canonical={canonical} article={{ published: date, modified: updated }} data={data} noindex={draft} drawAfter="post-header">
   <div class="reading-line" slot="before" aria-hidden="true"></div>
   <article class="post page section-end" data-post-page>
     <div class="wrap">
