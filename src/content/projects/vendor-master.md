@@ -43,7 +43,6 @@ study:
         text: The agent asks up to three questions at a time until the request is clear.
         example: “Remove everything in the vendor name after a ((comma)).”
         note: what if there are two?
-        related: { post: ask-before-you-build, label: Read why it asks first }
       - name: Write
         who: AI
         text: It writes the rule in a fixed format that the system can read.
@@ -69,11 +68,9 @@ study:
   decisions:
     - title: Code checks the AI
       text: Some mistakes can be measured, such as a translation that’s far too short. I wrote those checks in ordinary Python, so they give the same answer every time.
-      related: { post: i-dont-let-the-ai-check-its-own-work, label: Read how I check its work }
     - title: No agent framework
       text: A framework is ready-made code for running an AI’s steps. I wrote the steps directly instead. The order is set in code, and Fix runs only when Check finds a problem.
     - title: Every change leaves a trail
       text: Reviewers see the original next to the cleaned version, with the rules that changed it. They can question a result without guessing where it came from.
-  next: ask-before-you-build
   learned: "The AI is useful where the input is unclear: what someone meant, a name in another script, a city buried in an address. Wherever a program could do the checking, I gave it that job."
 ---
