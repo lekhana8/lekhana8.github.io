@@ -1,0 +1,17 @@
+---
+interface Props { text: string; sample?: string[]; note?: string; label?: string }
+const { text, sample, note, label } = Astro.props;
+---
+<section class:list={['problem', { alone: !sample }]} id="problem" aria-labelledby="problem-title">
+  <div>
+    <h2 id="problem-title">The problem</h2>
+    <p>{text}</p>
+  </div>
+  {sample && (
+    <div class="slips">
+      {label && <p class="sample-label meta">{label}</p>}
+      <ul>{sample.map((s) => <li>{s}</li>)}</ul>
+      {note && <p class="remark">{note}</p>}
+    </div>
+  )}
+</section>

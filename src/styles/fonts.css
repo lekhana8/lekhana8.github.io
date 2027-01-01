@@ -1,0 +1,14 @@
+/* Three open fonts, served by this site. Their licenses are published at /fonts.txt.
+   The fallbacks are ordinary fonts scaled to the same width, so nothing moves when
+   the real ones arrive. */
+@font-face { font-family: Gabarito; font-weight: 500; font-display: swap; src: url("@fontsource/gabarito/files/gabarito-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: Gabarito; font-weight: 600; font-display: swap; src: url("@fontsource/gabarito/files/gabarito-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: Literata; font-weight: 400; font-display: swap; src: url("@fontsource/literata/files/literata-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: Literata; font-weight: 400; font-style: italic; font-display: swap; src: url("@fontsource/literata/files/literata-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: Literata; font-weight: 600; font-display: swap; src: url("@fontsource/literata/files/literata-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Nanum Pen Script"; font-weight: 400; font-display: swap; src: url("@fontsource/nanum-pen-script/files/nanum-pen-script-latin-400-normal.woff2") format("woff2"); }
+
+@font-face { font-family: "Gabarito Fallback"; font-weight: 500; src: local("Arial"), local("Roboto"), local("Liberation Sans"); size-adjust: 98.7%; ascent-override: 95.2%; descent-override: 26.3%; line-gap-override: 0%; }
+@font-face { font-family: "Gabarito Fallback"; font-weight: 600; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Liberation Sans Bold"); size-adjust: 92.3%; ascent-override: 101.8%; descent-override: 28.2%; line-gap-override: 0%; }
+@font-face { font-family: "Literata Fallback"; src: local("Georgia"), local("Noto Serif"); size-adjust: 107.7%; ascent-override: 109.3%; descent-override: 28.6%; line-gap-override: 0%; }
+@font-face { font-family: "Nanum Fallback"; src: local("Arial"), local("Roboto"), local("Liberation Sans"); size-adjust: 78.7%; ascent-override: 101.7%; descent-override: 25.4%; line-gap-override: 31.8%; }

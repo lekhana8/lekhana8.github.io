@@ -1,0 +1,8 @@
+---
+import { getPosts, postPath } from '../lib/posts';
+import ArrowLink from './ArrowLink.astro';
+interface Props { related?: { post: string; label: string } }
+const { related } = Astro.props;
+const post = related && (await getPosts()).find((p) => p.id === related.post);
+---
+{post && <p class="related-post"><ArrowLink href={postPath(post)}>{related!.label}</ArrowLink></p>}

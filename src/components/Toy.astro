@@ -1,0 +1,32 @@
+---
+// A small form that tidies a company name with five plain rules. Without
+// JavaScript it shows its first example, already tidied.
+import type { Toy } from '../lib/content';
+import { stretched } from '../lib/drawing';
+import { marked, ruleList, tidy } from '../lib/tidy';
+interface Props { toy: Toy }
+const { toy } = Astro.props;
+const marks = { word: stretched('pen-underline'), cut: stretched('pen-strike'), gap: stretched('pen-gap'), end: stretched('pen-ring') };
+const [first] = toy.examples;
+const result = tidy(first);
+---
+<div class="toy-sheet">
+  <div class="toy" data-toy={JSON.stringify({ examples: toy.examples, rules: toy.rules, empty: toy.empty, already: toy.already, tidied: toy.tidied })}>
+    <form>
+      <label for="mess">{toy.title}</label>
+      <p class="small-print" id="mess-hint">{toy.hint}</p>
+      <div class="field">
+        <input id="mess" aria-describedby="mess-hint" maxlength="34" autocomplete="off" autocapitalize="off" spellcheck="false" value={first} />
+        <div class="marks" aria-hidden="true" set:html={marked(result.pieces, marks)} />
+      </div>
+      <div class="result"><div class="wipe"><b>{result.name}</b></div><ul set:html={ruleList(result.rules.map((r) => toy.rules[r]))} /></div>
+      <div class="toy-buttons"><button class="button">{toy.button}</button><button class="toy-borrow" type="button"><u>{toy.borrow}</u></button></div>
+    </form>
+    <p class="small-print">{toy.honest}</p>
+    <p class="visually-hidden" role="status"></p>
+    {Object.entries(marks).map(([kind, svg]) => <template data-mark={kind} set:html={svg} />)}
+  </div>
+</div>
+<script>
+  import '../scripts/toy';
+</script>

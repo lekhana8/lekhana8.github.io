@@ -1,0 +1,100 @@
+---
+import '../styles/colors.css';
+import '../styles/fonts.css';
+import '../styles/tokens.css';
+import '../styles/site.css';
+import '../styles/print.css';
+import headingFont from '@fontsource/gabarito/files/gabarito-latin-600-normal.woff2?url';
+import readingFont from '@fontsource/literata/files/literata-latin-400-normal.woff2?url';
+import transition from '../lib/transition.js?raw';
+import Contact from '../components/Contact.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import colors from '../styles/colors.css?raw';
+import { readColors } from '../../integrations/drawings.mjs';
+import { getLabels, getProfile } from '../lib/content';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** The sharing image: /og/<card>.png */
+  card: string;
+  cardAlt: string;
+  /** Set when the original of this page lives elsewhere. */
+  canonical?: string;
+  article?: { published: string; modified?: string };
+  data?: Record<string, unknown>;
+  noindex?: boolean;
+  missing?: boolean;
+  /** The id of the part that must be there before the page is first drawn, so that a transition can find it. */
+  drawAfter?: string;
+  /** The end of the page: all of it, the short version, or none. */
+  contact?: 'full' | 'short' | 'none';
+}
+const { title, description, card, cardAlt, article, data, noindex = false, missing = false, drawAfter, contact = 'short' } = Astro.props;
+const profile = await getProfile();
+const label = await getLabels();
+const canonical = Astro.props.canonical ?? new URL(Astro.url.pathname, Astro.site).href;
+const image = new URL(`/og/${card}.png`, Astro.site).href;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content={readColors(colors).band} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {[headingFont, readingFont].map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <meta name="author" content={profile.name} />
+    {(noindex || missing) && <meta name="robots" content="noindex" />}
+    {!missing && (
+      <Fragment>
+        <link rel="canonical" href={canonical} />
+        <meta property="og:type" content={article ? 'article' : 'website'} />
+        <meta property="og:site_name" content={profile.name} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:image" content={image} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={cardAlt} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={image} />
+        <meta name="twitter:image:alt" content={cardAlt} />
+      </Fragment>
+    )}
+    {article && (
+      <Fragment>
+        <meta property="article:published_time" content={article.published} />
+        {article.modified && <meta property="article:modified_time" content={article.modified} />}
+        <meta property="article:author" content={new URL('/', Astro.site).href} />
+      </Fragment>
+    )}
+    <link rel="alternate" type="application/rss+xml" title={profile.name} href="/rss.xml" />
+    {drawAfter && <link rel="expect" href={`#${drawAfter}`} blocking="render" />}
+    {data && <script is:inline type="application/ld+json" set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />}
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script is:inline set:html={transition.replace(/^\s*\/\/.*\n/gm, '').replace(/\n\s+/g, '\n')} />
+  </head>
+  <body>
+    <slot name="before" />
+    <a class="skip-link" href="#main">{label('skip')}</a>
+    <SiteHeader />
+    <main id="main" tabindex="-1">
+      <slot />
+      {contact !== 'none' && <Contact full={contact === 'full'} />}
+    </main>
+    {contact === 'short' && <SiteFooter />}
+    <script>
+      import '../scripts/arrive';
+      import '../scripts/scroll';
+    </script>
+  </body>
+</html>

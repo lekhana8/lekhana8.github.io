@@ -1,0 +1,9 @@
+---
+import RelatedPost from '../RelatedPost.astro';
+interface Props { decisions: { title: string; text: string; related?: { post: string; label: string } }[] }
+const { decisions } = Astro.props;
+---
+<section id="decisions" aria-labelledby="decisions-title">
+  <h2 id="decisions-title">Decisions</h2>
+  <div class="decisions">{decisions.map((d) => <div><h3>{d.title}</h3><p>{d.text}</p><RelatedPost related={d.related} /></div>)}</div>
+</section>

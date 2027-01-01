@@ -1,0 +1,17 @@
+---
+// A project's picture. On a phone, a taller version can take its place. Only the
+// one on screen is shown, so a screen reader meets one picture.
+import type { Project } from '../lib/content';
+import Picture from './Picture.astro';
+interface Props { project: Project; tone: string; priority?: boolean }
+const { project: { picture, picturePhone, pictureAlt, caption }, tone, priority } = Astro.props;
+---
+{picture && (
+  <div class="project-picture">
+    <div class:list={['picture', tone]}>
+      <div class:list={{ 'picture-wide': picturePhone }}><Picture folder="projects" name={picture} alt={pictureAlt!} priority={priority} /></div>
+      {picturePhone && <div class="picture-phone"><Picture folder="projects" name={picturePhone} alt={pictureAlt!} priority={priority} /></div>}
+    </div>
+    {caption && <p class="caption">{caption}</p>}
+  </div>
+)}

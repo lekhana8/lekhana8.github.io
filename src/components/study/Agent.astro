@@ -1,0 +1,43 @@
+---
+import { stretched } from '../../lib/drawing';
+import { penMarks } from '../../lib/pen-marks.mjs';
+import Picture from '../Picture.astro';
+import RelatedPost from '../RelatedPost.astro';
+interface Props {
+  title: string;
+  label: string;
+  steps: { name: string; who: string; text: string; example?: string; change?: { before?: string; after: string }; picture?: string; note?: string; related?: { post: string; label: string } }[];
+}
+const { title, label, steps } = Astro.props;
+---
+<section class="agent" id="agent" aria-labelledby="agent-title">
+  <div class="wrap">
+    <div class="section-head"><h2 id="agent-title">{title}</h2><p class="sample-label meta">{label}</p></div>
+    <div class="steps" data-steps>
+      <div class="rail" aria-hidden="true"><i></i></div>
+      <ol>
+        {steps.map((s, i) => (
+          <li class="step">
+            <span class="step-number" aria-hidden="true">{i + 1}</span>
+            <div>
+              <h3>{s.name} <span class:list={['who', `by-${s.who.toLowerCase()}`]}>{s.who}</span></h3>
+              <p>{s.text}</p>
+              <RelatedPost related={s.related} />
+            </div>
+            {(s.example || s.change || s.picture || s.note) && (
+              <div class="slip">
+                {s.example && <p set:html={penMarks(s.example, stretched)} />}
+                {s.change && <p>{s.change.before && <><span class="visually-hidden">Before: </span><Fragment set:html={penMarks(s.change.before, stretched)} /><br /></>}<span class="visually-hidden">After: </span><Fragment set:html={penMarks(s.change.after, stretched)} /></p>}
+                {s.picture && <p class="slip-picture" data-decorative><Picture folder="projects" name={s.picture} alt="" /></p>}
+                {s.note && <p class="remark">{s.note}</p>}
+              </div>
+            )}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+<script>
+  import '../../scripts/steps';
+</script>

@@ -1,0 +1,53 @@
+/* Every color on the site, once, named for its job. To change the color set,
+   replace the values in this file. Nothing else holds a color: pages, drawings,
+   code, the browser bar, the site icon and the sharing images all read these names.
+   Write each value as #rrggbb, or #rrggbbaa for a see-through one.
+   The set is "Paper and cobalt". */
+:root {
+  color-scheme: light;
+
+  /* the page */
+  --paper: #fdfdfb; /* page background */
+  --ink: #16181d; /* text and headings */
+  --soft: #595c65; /* dates, captions, small text */
+  --rule: #16181d22; /* thin lines between rows */
+  --nav: #fdfdfb; /* floating menu */
+  --band: #eeeeea; /* hello, contact, the six steps */
+  --band2: #f5f5f2; /* about */
+  --tint: #f0f0ec; /* code words in a sentence, example boxes */
+  --block: #dde4fb; /* closing question, AI badge, sheet behind the toy */
+  --card: #ffffff; /* the toy, slips of paper */
+
+  /* the pen */
+  --mark: #2142e0; /* drawn lines: rings, underlines, hello, the scribble, reading line */
+  --pen: #1d3acb; /* handwriting, and a title under the pointer */
+  --btn: #2142e0; /* main button */
+  --on: #ffffff; /* words on the main button */
+
+  /* drawings */
+  --line: #16181d; /* ink lines and lettering */
+  --hair: #16181d; /* solid dark shapes */
+  --sheet: #fffefb; /* paper inside a drawing */
+  --fill-1: #bccbfb; /* main color, laid slightly off the line */
+  --fill-2: #8fa6f5; /* second color, deeper, so drawings have depth */
+  --fill-3: #e9eefe; /* palest color, glass and light */
+  --c1: #eeeeea; /* cover and picture backgrounds, three to rotate */
+  --c2: #dde4fb;
+  --c3: #f0f0ec;
+  --chip: #16181d; /* words on --block */
+
+  /* code */
+  --code: #16181d;
+  --code-text: #f3f4f8;
+  --code-name: #c6cad6;
+  --code-comment: #a7adbd;
+  --code-keyword: #a8bbff;
+  --code-string: #b5e0f2;
+  --code-number: #f0d3a8;
+  --code-function: #d3c6ff;
+
+  /* shadows */
+  --shade-1: #16181d14;
+  --shade-2: #16181d4d;
+  --shade-3: #16181d73;
+}

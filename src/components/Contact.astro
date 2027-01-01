@@ -1,0 +1,53 @@
+---
+// The end of every page. The home page has the envelope and the mug; other pages
+// have a shorter version that leads there.
+import { emailLink, getLabels, getProfile } from '../lib/content';
+import ArrowLink from './ArrowLink.astro';
+import Mark from './Mark.astro';
+interface Props { full?: boolean }
+const { full = false } = Astro.props;
+const { contact, email, linkedin, github, medium } = await getProfile();
+const label = await getLabels();
+const links = [linkedin && ['LinkedIn', linkedin], github && ['GitHub', github], medium && ['Medium', medium]].filter((l) => !!l);
+---
+{(email || links.length > 0) && (
+  <section class:list={['contact', { 'contact-short': !full }]} id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class:list={{ arrives: full }}>
+        <h2 class="section-title" id="contact-title">{contact.title}</h2>
+        {contact.text && <p class="lead">{contact.text}</p>}
+        {full && email && <div class="actions"><a class="button" href={await emailLink()}>{label('email')}</a></div>}
+        {full && links.length > 0 && <ul class="contact-links">{links.map(([name, url]) => <li><ArrowLink href={url} arrow={false}>{name}</ArrowLink></li>)}</ul>}
+      </div>
+      {!full && (
+        <div class="actions">
+          {email && <a class="button" href={await emailLink()}>{label('email')}</a>}
+          {contact.more && <a class="button button-quiet" href="/#contact">{contact.more}</a>}
+        </div>
+      )}
+      {full && email && (
+        <div class="arrives">
+          <button class="envelope" type="button" aria-label={`${label('copyEmail')}, ${email}`} data-email={email} data-done={label('copied')} data-failed={label('copyEmailFailed').replace('{email}', email)}>
+            <Mark name="envelope" />
+            <span class="envelope-label">{label('copyEmail')}</span>
+            <span class="stamp" aria-hidden="true">{label('copied')}</span>
+            <span class="envelope-address">{email}</span>
+          </button>
+          <p class="envelope-message" role="status"></p>
+        </div>
+      )}
+      {full && (
+        <div class="goodbye">
+          <p class="small-print">{label('footer')}</p>
+          {contact.bye && <button class="mug" type="button" aria-label={contact.bye}><Mark name="mug" /></button>}
+        </div>
+      )}
+    </div>
+  </section>
+)}
+{full && (
+  <script>
+    import '../scripts/envelope';
+    import '../scripts/mug';
+  </script>
+)}

@@ -1,0 +1,15 @@
+---
+// A picture from a content folder. A drawing that uses the site's colors is
+// written into the page, another SVG is sent as it is, and a PNG gets smaller
+// copies for small screens. An empty alt hides it from screen readers.
+import { Image } from 'astro:assets';
+import { getPicture } from '../lib/pictures';
+interface Props { folder: string; name: string; alt: string; width?: number; widths?: number[]; sizes?: string; priority?: boolean }
+const { folder, name, alt, width = 960, widths = [360, 480, 720, 960, 1440], sizes = '(max-width: 62rem) 100vw, 60rem', priority = false } = Astro.props;
+const picture = getPicture(folder, name);
+---
+{picture.place
+  ? <Fragment set:html={picture.place(alt)} />
+  : picture.file!.format === 'svg'
+    ? <img src={picture.file!.src} alt={alt} width={picture.file!.width} height={picture.file!.height} loading={priority ? 'eager' : 'lazy'} decoding="async" fetchpriority={priority ? 'high' : 'auto'} />
+    : <Image src={picture.file!} alt={alt} width={width} widths={widths} sizes={sizes} priority={priority} />}

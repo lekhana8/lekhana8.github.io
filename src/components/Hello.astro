@@ -1,0 +1,38 @@
+---
+import { emailLink, getLabels, getProfile, getToy } from '../lib/content';
+import { getPosts, postPath } from '../lib/posts';
+import Mark from './Mark.astro';
+import Toy from './Toy.astro';
+const { hello } = await getProfile();
+const label = await getLabels();
+const email = await emailLink();
+const [newest] = await getPosts();
+const toy = await getToy();
+// The words before the newest post fit the visitor's time of day. This runs before
+// the first frame, so nothing is seen to change.
+const greet = `{const e=document.querySelector('[data-greetings]'),h=new Date().getHours(),g=JSON.parse(e.dataset.greetings);e.textContent=h<5||h>21?g.night:h<12?g.morning:h<17?g.afternoon:g.evening}`;
+---
+<section class="hello" id="hello" aria-labelledby="hello-title">
+  <div class:list={['wrap', { alone: !toy }]}>
+    <div>
+      <div class="greeting"><Mark name="hello" /></div>
+      <h1 id="hello-title">{hello.spoken && <span class="visually-hidden">{hello.spoken} </span>}{hello.before && `${hello.before} `}<span class="name">{hello.name}<span class="underline"><Mark name="name-line" stretch /></span></span></h1>
+      {hello.role && <p class="role">{hello.role}</p>}
+      {hello.paragraphs.map((p) => <p class="hello-text">{p}</p>)}
+      {(newest || email) && (
+        <div class="actions">
+          {newest && <a class="button" href="#writing">{label('readWriting')}</a>}
+          {email && <a class:list={['button', { 'button-quiet': newest }]} href={email}>{label('email')}</a>}
+        </div>
+      )}
+      {newest && hello.newest && (
+        <p class="newest">
+          <span data-greetings={hello.greetings && JSON.stringify(hello.greetings)}>{hello.newest}</span>{' '}<a class="text-link" href={postPath(newest)}>{newest.data.title}</a>
+        </p>
+      )}
+      {newest && hello.newest && hello.greetings && <script is:inline set:html={greet} />}
+    </div>
+    {toy && <Toy toy={toy} />}
+  </div>
+  <div class="edge"><Mark name="edge" stretch /></div>
+</section>

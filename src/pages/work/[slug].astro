@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArrowLink from '../../components/ArrowLink.astro';
+import PostEntry from '../../components/PostEntry.astro';
+import ProjectPicture from '../../components/ProjectPicture.astro';
+import Title from '../../components/study/Title.astro';
+import Problem from '../../components/study/Problem.astro';
+import Built from '../../components/study/Built.astro';
+import Agent from '../../components/study/Agent.astro';
+import Decisions from '../../components/study/Decisions.astro';
+import Learned from '../../components/study/Learned.astro';
+import { getLabels, getProfile, getProjects } from '../../lib/content';
+import { getPosts } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const studies = (await getProjects()).filter((p) => p.data.caseStudy);
+  return studies.map((project) => ({ params: { slug: project.id }, props: { id: project.id, data: project.data } }));
+}
+const { id, data } = Astro.props;
+const study = data.study!; // the schema requires it on a case study
+const { name } = await getProfile();
+const label = await getLabels();
+const posts = await getPosts();
+const next = posts.find((p) => p.id === study.next) ?? posts[0];
+---
+<Base title={`${data.title} case study, ${name}`} description={data.metaDescription} card={id} cardAlt={study.card?.alt ?? `${study.title}. Case study by ${name}.`} drawAfter="study-title">
+  <article class="page study section-end" data-post-page>
+    <div class="wrap">
+      <ArrowLink href="/#work" arrow={false} class="back-link">{label('allWork')}</ArrowLink>
+      <Title title={study.title} intro={study.intro} facts={study.facts} status={data.status}>
+        <ProjectPicture project={data} tone="tone-3" priority />
+      </Title>
+      {study.problem && <Problem {...study.problem} />}
+      {study.built && <Built parts={study.built} />}
+    </div>
+    {study.agent && <Agent {...study.agent} />}
+    <div class="wrap">
+      {study.decisions && <Decisions decisions={study.decisions} />}
+      {study.learned && <Learned text={study.learned} />}
+      {next && (
+        <section class="next-post" aria-labelledby="next-title">
+          <h2 class="meta" id="next-title">{label('readNext')}</h2>
+          <PostEntry post={next} level={3} />
+        </section>
+      )}
+    </div>
+  </article>
+</Base>

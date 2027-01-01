@@ -1,0 +1,6 @@
+title: Work
+story:
+  title: Meanwhile, in my terminal
+  text: A colleague introduced me to tmux, which splits one terminal into separate workspaces. I’d been running the frontend, the backend, and several services from a single one, and sometimes finding the command felt like a task of its own. The shortcuts felt confusing at first. I’m still learning them.
+  picture: terminal.svg
+  pictureAlt: One terminal window split into frontend, backend, and logs.

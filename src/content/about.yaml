@@ -1,0 +1,17 @@
+title: About
+drawing: A drawing of someone writing at a desk by a window, seen from behind.
+story:
+  title: The long way
+  paragraphs:
+    - There’s no big story here. I always wanted to do this work, and now I get to.
+    - "I started with the part people see: billing pages for Cox Communications while I was at Accenture, then project screens at Infosys."
+    - With Vendor Master, I kept going past the screen. I built the services behind it, the steps that clean each supplier record, and an AI agent that turns a plain sentence into a cleaning rule.
+    - Vendor Master taught me where AI belongs. If someone types “remove everything after the comma”, AI is good at working out what they mean. Checking the rule it writes is a job for ordinary code, which gives the same answer every time.
+    - Outside work, I enjoy reading books. They usually arrive already tidy.
+short:
+  title: The quick way
+  text: I started on screens and now build a whole product, AI agent included. The AI works out what you mean. Ordinary code checks what it wrote.
+dates:
+  title: Dates and skills
+  tabs: How much to read
+  skillsTitle: Skills

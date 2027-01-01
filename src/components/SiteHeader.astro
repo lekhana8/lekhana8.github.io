@@ -1,0 +1,28 @@
+---
+import { getLabels, getProfile } from '../lib/content';
+import { getPosts } from '../lib/posts';
+import Mark from './Mark.astro';
+const { name, email, linkedin, github, medium } = await getProfile();
+const label = await getLabels();
+const hasPosts = (await getPosts()).length > 0;
+const path = Astro.url.pathname;
+const home = path === '/';
+// On the home page the menu leads to its sections. Elsewhere Writing is its own page.
+const items = [
+  hasPosts && { key: 'writing', href: home ? '#writing' : '/writing/', text: label('menuWriting') },
+  { key: 'work', href: home ? '#work' : '/#work', text: label('menuWork') },
+  { key: 'about', href: home ? '#about' : '/#about', text: label('menuAbout') },
+  (email || linkedin || github || medium) && { key: 'contact', href: path.startsWith('/404') ? '/#contact' : '#contact', text: label('menuContact') },
+].filter((i) => !!i);
+const here = ['writing', 'work'].find((key) => path.startsWith(`/${key}/`));
+---
+<header class="site-header">
+  <nav class="menu has-ring" aria-label="Main" data-menu={home ? 'sections' : ''}>
+    <span class="ring" aria-hidden="true"><Mark name="ring" stretch /></span>
+    <a class="menu-home" href={home ? '#main' : '/'} aria-label={name}><Mark name="letter-l" /></a>
+    {items.map((i) => <a href={i.href} data-section={i.key} aria-current={i.key === here ? (path === '/writing/' ? 'page' : 'true') : undefined}><span>{i.text}</span></a>)}
+  </nav>
+</header>
+<script>
+  import '../scripts/menu';
+</script>

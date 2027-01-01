@@ -1,0 +1,52 @@
+/* Used only by integrations/cards.mjs to draw the sharing images, 1200 by 630. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 1200px; height: 630px; overflow: hidden; }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+.hw { font-family: "Nanum Pen Script", cursive; }
+.gb { font-family: Gabarito, Arial, sans-serif; font-weight: 600; }
+
+main { position: relative; width: 1200px; height: 630px; padding: 60px; background: var(--paper); color: var(--ink); font-family: Gabarito, Arial, sans-serif; }
+h1 { font-weight: 600; letter-spacing: -0.022em; line-height: 1.04; text-wrap: balance; }
+.keep { white-space: nowrap; }
+
+/* A drawn line stretched to the word it belongs to */
+.pen { position: relative; display: inline-block; white-space: nowrap; }
+.pen svg { position: absolute; left: -2%; width: 104%; bottom: -0.16em; height: 0.17em; }
+.pen path { vector-effect: non-scaling-stroke; stroke-width: 6; }
+.pen.circle svg { left: -14%; width: 128%; top: -4%; bottom: auto; height: 104%; }
+
+/* A post: title left, cover right */
+.post { display: grid; grid-template-columns: minmax(0, 1fr) 520px; column-gap: 48px; align-items: center; }
+.post h1 { font-size: 80px; max-height: 390px; overflow-wrap: normal; } /* fitTitle() in cards.mjs steps this down */
+.post h1.split { overflow-wrap: anywhere; } /* last resort, for one enormous word */
+.post .words { height: 510px; display: flex; flex-direction: column; justify-content: space-between; }
+.post .words::before { content: ""; height: 30px; }
+.post .by { font-size: 30px; font-weight: 500; line-height: 1; color: var(--soft); }
+.cover { aspect-ratio: 4 / 3; padding: 3%; border-radius: 10px 16px 11px 19px; overflow: hidden; }
+.cover img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 4px; }
+.cover.tone-1 { background: var(--c1); }
+.cover.tone-2 { background: var(--c2); }
+.cover.tone-3 { background: var(--c3); }
+
+/* A post with no cover: title across the full width, on the post's background */
+.bare { grid-template-columns: minmax(0, 1fr); }
+.bare.tone-1 { background: var(--c1); }
+.bare.tone-2 { background: var(--c2); }
+.bare.tone-3 { background: var(--c3); }
+
+/* Home */
+.home { background: var(--band); }
+.home .greeting { width: 420px; margin-left: 2px; }
+.home h1 { font-size: 200px; line-height: 0.95; letter-spacing: -0.03em; margin: 2px 0 0 -11px; }
+.home h1 path { stroke-width: 8; }
+.home .role { font-size: 42px; font-weight: 500; line-height: 1; margin-top: 62px; }
+
+/* A case study */
+.study { background: var(--c2); display: flex; flex-direction: column; justify-content: space-between; }
+.study h1 { font-size: 92px; }
+.study .slip { background: var(--card); border-radius: 12px 18px 11px 20px; padding: 22px 44px 30px; }
+.study .before { font-family: "Nanum Pen Script", cursive; font-size: 92px; line-height: 1.15; white-space: nowrap; }
+.study .before .pen svg { bottom: 0.02em; }
+.study .before .circle { margin-left: 0.1em; }
+.study .before .circle svg { top: 0.02em; height: 1.02em; }
+.study .after { font-size: 64px; font-weight: 600; letter-spacing: -0.018em; line-height: 1.1; border-top: 3px solid var(--ink); margin-top: 16px; padding-top: 18px; }

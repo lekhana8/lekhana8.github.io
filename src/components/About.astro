@@ -1,0 +1,61 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import { formatDate, getAbout } from '../lib/content';
+import { siteDrawing } from '../lib/drawing';
+import { placeDrawing } from '../../integrations/drawings.mjs';
+import Mark from './Mark.astro';
+import Picture from './Picture.astro';
+const { title, drawing, photo, photoAlt, story, short, dates } = await getAbout();
+const entries = (await getCollection('experience')).map((e) => e.data).sort((a, b) => b.start.localeCompare(a.start));
+const rows = entries.map((e) =>
+  e.kind === 'job'
+    ? { ...e, name: [e.company, e.title].filter(Boolean).join(', '), text: e.detail }
+    : { ...e, name: [e.degree, e.field].filter(Boolean).join(', '), text: [e.college, e.grade].filter(Boolean).map((t) => `${t}.`).join(' ') },
+);
+const groups = (await getEntry('skills', 'skills'))?.data.groups ?? [];
+// With script, one text shows at a time. Without it, all show, each under its own heading.
+const panels = [story && { id: 'story', title: story.title }, short && { id: 'short', title: short.title }, { id: 'dates', title: dates.title }].filter((p) => !!p);
+const tabs = panels.length > 1;
+const panel = (id: string) => ({ id: `about-${id}`, ...(tabs && { role: 'tabpanel' as const, 'aria-labelledby': `tab-${id}`, 'data-first': id === panels[0].id || undefined }) });
+---
+<section class="about" id="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <h2 class="section-title arrives" id="about-title">{title}</h2>
+    <div class="desk arrives">
+      {photo ? <div class="photo"><Picture folder="." name={photo} alt={photoAlt!} width={400} widths={[400, 800]} sizes="25rem" /></div> : drawing ? <Fragment set:html={placeDrawing(siteDrawing('desk'), drawing)} /> : <Mark name="desk" />}
+    </div>
+    <div class:list={['about-text', { tabbed: tabs }]}>
+      {tabs && (
+        <div class="tabs has-ring" role="tablist" aria-label={dates.tabs ?? title}>
+          <span class="ring" aria-hidden="true"><Mark name="ring" stretch /></span>
+          {panels.map((p, i) => <button type="button" role="tab" id={`tab-${p.id}`} aria-controls={`about-${p.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i ? -1 : 0}>{p.title}</button>)}
+        </div>
+      )}
+      <div class="panels">
+        {story && <div class="about-story" {...panel('story')}><h3>{story.title}</h3>{story.paragraphs.map((p) => <p>{p}</p>)}</div>}
+        {short && <div {...panel('short')}><h3>{short.title}</h3><p class="about-short">{short.text}</p></div>}
+        <div class="about-dates" {...panel('dates')}>
+          <h3>{dates.title}</h3>
+          <ol class="timeline">
+            {rows.map((r) => (
+              <li class="timeline-entry">
+                <p class="dates meta"><time datetime={r.start}>{formatDate(r.start)}</time> to {r.end ? <time datetime={r.end}>{formatDate(r.end)}</time> : 'now'}</p>
+                <h4>{r.name}</h4>
+                {r.text && <p>{r.text}</p>}
+              </li>
+            ))}
+          </ol>
+          {groups.length > 0 && (
+            <Fragment>
+              <h4 class="visually-hidden">{dates.skillsTitle}</h4>
+              <dl class="skills">{groups.map((g) => <div class="skill-group"><dt>{g.name}</dt><dd>{g.items.join(', ')}</dd></div>)}</dl>
+            </Fragment>
+          )}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  import '../scripts/tabs';
+</script>

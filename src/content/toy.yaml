@@ -1,0 +1,20 @@
+title: Make a mess
+hint: Type a messy company name, or borrow one of mine.
+button: Tidy it
+borrow: Borrow one
+tidied: Tidied
+empty: Nothing to tidy yet. Type a name first.
+already: That one’s tidy already. Try making it worse.
+honest: This is a small toy made for this site, not the system I build at work. It has five rules and no judgment, so it will spoil a name like MacLeod.
+examples:
+  - "oDDmOTH   lANTERNS l.l.c."
+  - "Wobblestone    Ladders   Inc"
+  - "Fennelquay, Paper,, Co ;"
+  - "Plumbottle & Daughters Ltd Ltd"
+  - "Tumblewren Teapots l.l.c."
+rules:
+  - Closed the gaps
+  - Swept up stray marks
+  - Fixed the ending
+  - Removed the echo
+  - Calmed the capitals

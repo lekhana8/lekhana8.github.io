@@ -1,0 +1,29 @@
+---
+// The writing page, at /writing/. It is a dynamic route so that it does not
+// exist while no post is published.
+import Base from '../../layouts/Base.astro';
+import ArrowLink from '../../components/ArrowLink.astro';
+import PostEntry from '../../components/PostEntry.astro';
+import { getLabels, getProfile, getWritingPage } from '../../lib/content';
+import { getPosts } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  return (await getPosts()).length ? [{ params: { writing: 'writing' } }] : [];
+}
+const posts = await getPosts();
+const { title, metaTitle, metaDescription, intro } = await getWritingPage();
+const { name } = await getProfile();
+const label = await getLabels();
+---
+<Base title={metaTitle} description={metaDescription} card="writing" cardAlt={`${title}, by ${name}`} drawAfter="posts">
+  <div class="page section-end">
+    <div class="wrap">
+      <h1 class="section-title">{title}</h1>
+      {intro && <p class="intro">{intro}</p>}
+      <ul class="all-entries" id="posts">
+        {posts.map((post) => <li><PostEntry post={post} /></li>)}
+      </ul>
+      <p class="feed-link"><ArrowLink href="/rss.xml" arrow={false}>{label('feed')}</ArrowLink></p>
+    </div>
+  </div>
+</Base>

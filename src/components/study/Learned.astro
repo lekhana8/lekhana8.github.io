@@ -1,0 +1,8 @@
+---
+interface Props { text: string }
+const { text } = Astro.props;
+---
+<section class="learned" id="learned" aria-labelledby="learned-title">
+  <h2 id="learned-title">What I learned</h2>
+  <p>{text}</p>
+</section>

@@ -1,0 +1,28 @@
+name: Lekhana Undela
+metaTitle: Lekhana Undela, full-stack engineer building with AI
+metaDescription: Lekhana Undela is a full-stack engineer who builds with AI, and writes about tools and ideas that took a while to make sense.
+hello:
+  spoken: Hello,
+  before: I’m
+  name: Lekhana.
+  role: An engineer at Infosys.
+  paragraphs:
+    - I build Vendor Master, from the screens to the AI agent. Give it one company spelled three ways, and it can work out that they’re the same. I also write about what I’m learning, including how I stopped keeping deployment commands in Notepad.
+  newest: "Newest post:"
+  greetings:
+    morning: "Good morning. Newest post:"
+    afternoon: "Good afternoon. Latest post:"
+    evening: "Good evening. Tonight’s pick:"
+    night: "Late night reading:"
+contact:
+  title: Say hello
+  text: Hiring, building something, or disagreeing with one of my posts? Write to me.
+  emailSubject: Hello from your website
+  emailOpening: "Hi Lekhana, I was on your site and "
+  bye: Say bye
+  more: All the ways to reach me
+# Optional, shown only when present: email, linkedin, github, medium
+email: lekhanaundela8@gmail.com
+linkedin: https://www.linkedin.com/in/lekhana-undela/
+github: https://github.com/lekhana8
+medium: https://medium.com/@lekhanaundela8

@@ -1,0 +1,75 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ArrowLink from '../../components/ArrowLink.astro';
+import Mark from '../../components/Mark.astro';
+import Picture from '../../components/Picture.astro';
+import PostEntry from '../../components/PostEntry.astro';
+import PostMeta from '../../components/PostMeta.astro';
+import { getLabels, getProfile, getWritingPage } from '../../lib/content';
+import { coverTone, getNextPost, getPosts, postPath } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, next: getNextPost(post, posts), tone: coverTone(post, posts) } }));
+}
+const { post, next, tone } = Astro.props;
+const { title, summary, date, updated, cover, coverAlt, coverCaption, canonical, firstPublished, draft } = post.data;
+const { Content } = await render(post);
+const { name } = await getProfile();
+const { authorNote, writeToMe } = await getWritingPage();
+const label = await getLabels();
+const home = new URL('/', Astro.site).href;
+const address = canonical ?? new URL(postPath(post), Astro.site).href;
+const data = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description: summary,
+  datePublished: date,
+  dateModified: updated ?? date,
+  author: { '@type': 'Person', name, url: home },
+  image: new URL(`/og/${post.id}.png`, Astro.site).href,
+  url: address,
+  mainEntityOfPage: address,
+};
+---
+<Base title={title} description={summary} card={post.id} cardAlt={`${title}, by ${name}`} canonical={canonical} article={{ published: date, modified: updated }} data={data} noindex={draft} drawAfter="post-header">
+  <div class="reading-line" slot="before" aria-hidden="true"></div>
+  <article class="post page section-end" data-post-page>
+    <div class="wrap">
+      <ArrowLink href="/writing/" arrow={false} class="back-link">{label('allWriting')}</ArrowLink>
+      <header class:list={['post-header', { 'no-cover': !cover }]} id="post-header">
+        <div>
+          <h1><span data-post-title>{title}</span></h1>
+          <p class="post-summary summary">{summary}</p>
+          <PostMeta post={post} full />
+        </div>
+        {cover && (
+          <figure>
+            <span class:list={['post-cover', tone]} data-post-cover><Picture folder={`posts/${post.id}`} name={cover} alt={coverAlt!} priority /></span>
+            {coverCaption && <figcaption>{coverCaption}</figcaption>}
+          </figure>
+        )}
+      </header>
+      <div class="post-body" data-copy={label('copyCode')} data-done={label('copied')} data-failed={label('copyCodeFailed')}><Content /></div>
+      <footer class="post-end">
+        {firstPublished && <p class="first-published meta"><a class="text-link" href={firstPublished}>{label('firstPublished')}</a></p>}
+        <div class="author-note">
+          <span class="author-face"><Mark name="desk" crop="92 120 216 216" /></span>
+          <p>{authorNote[0]}<br />{authorNote[1]}{writeToMe && <> <a class="text-link" href="#contact">{writeToMe}</a></>}</p>
+        </div>
+      </footer>
+      {next && (
+        <section class="next-post" aria-labelledby="next-title">
+          <h2 class="meta" id="next-title">{label('readNext')}</h2>
+          <PostEntry post={next} level={3} />
+        </section>
+      )}
+    </div>
+  </article>
+</Base>
+<script>
+  import '../../scripts/code';
+  import '../../scripts/reading';
+</script>

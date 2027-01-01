@@ -1,0 +1,11 @@
+---
+import Status from '../Status.astro';
+interface Props { title: string; intro: string; facts: string[]; status?: string }
+const { title, intro, facts, status } = Astro.props;
+---
+<header class="study-title" id="title">
+  <h1 id="study-title"><span data-post-title>{title}</span></h1>
+  <p class="summary">{intro}</p>
+  <ul class="facts">{facts.map((f) => <li>{f}</li>)}{status && <li><Status>{status}</Status></li>}</ul>
+  <slot />
+</header>

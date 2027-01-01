@@ -1,0 +1,7 @@
+---
+import { mark, stretched } from '../lib/drawing';
+interface Props { name: string; stretch?: boolean; crop?: string }
+const { name, stretch = false, crop } = Astro.props;
+const html = stretch ? stretched(name) : mark(name);
+---
+<Fragment set:html={crop ? html.replace(/viewBox="[^"]*" width="[^"]*" height="[^"]*"/, `viewBox="${crop}"`) : html} />

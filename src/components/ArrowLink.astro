@@ -1,0 +1,5 @@
+---
+interface Props { href: string; arrow?: boolean; class?: string }
+const { href, arrow = true, class: extra } = Astro.props;
+---
+<a class:list={['arrow-link', extra]} href={href}><u><slot /></u>{arrow && <i aria-hidden="true">→</i>}</a>

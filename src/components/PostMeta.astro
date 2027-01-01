@@ -1,0 +1,11 @@
+---
+import { getLabels } from '../lib/content';
+import { longDate, readingMinutes, type Post } from '../lib/posts';
+interface Props { post: Post; full?: boolean }
+const { post, full = false } = Astro.props;
+const label = await getLabels();
+const { date, updated, draft } = post.data;
+---
+<p class="post-meta meta">
+  {draft && <><strong class="draft-label">{label('draft')}</strong>{' · '}</>}<time datetime={date}>{longDate(date)}</time>{full && updated && <>{' · '}<span class="post-updated">{label('updated')} <time datetime={updated}>{longDate(updated)}</time></span></>}{' · '}<span class="reading-time">{label('readingTime').replace('{minutes}', String(readingMinutes(post))).replaceAll(' ', '\u00a0')}</span>
+</p>

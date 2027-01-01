@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Hello from '../components/Hello.astro';
+import LatestPosts from '../components/LatestPosts.astro';
+import Work from '../components/Work.astro';
+import About from '../components/About.astro';
+import { getProfile } from '../lib/content';
+import { getPosts } from '../lib/posts';
+const p = await getProfile();
+const hasPosts = (await getPosts()).length > 0;
+---
+<Base title={p.metaTitle} description={p.metaDescription} card="home" cardAlt={`${p.name}. ${p.hello.role ?? p.hello.paragraphs[0]}`} drawAfter={hasPosts ? 'writing' : undefined} contact="full">
+  <Hello />
+  <LatestPosts />
+  <Work />
+  <About />
+</Base>

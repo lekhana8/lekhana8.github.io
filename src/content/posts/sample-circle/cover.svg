@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <circle cx="206" cy="156" r="96" fill="var(--fill-1)"/>
+  <circle cx="200" cy="150" r="96" fill="none" stroke="var(--line)" stroke-width="5"/>
+  <path d="M160 152l28 30 56-72" fill="none" stroke="var(--mark)" stroke-width="9" stroke-linecap="round"/>
+  <text x="200" y="285" text-anchor="middle" font-size="28" class="hand" fill="var(--pen)">a sample</text>
+</svg>

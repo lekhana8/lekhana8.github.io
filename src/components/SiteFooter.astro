@@ -1,0 +1,5 @@
+---
+import { getLabels } from '../lib/content';
+const label = await getLabels();
+---
+<footer class="site-footer"><div class="wrap"><p class="small-print">{label('footer')}</p></div></footer>

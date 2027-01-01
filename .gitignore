@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-preview/
+dist-address/
+.variants/
+.astro/
+reports/
+.env
+.cards/
+dist-drafts/

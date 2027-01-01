@@ -1,0 +1,10 @@
+---
+interface Props { parts: { name: string; text: string }[] }
+const { parts } = Astro.props;
+---
+<section id="built" aria-labelledby="built-title">
+  <h2 id="built-title">What I built</h2>
+  <ol class="built">
+    {parts.map((p) => <li><h3>{p.name}</h3><p>{p.text}</p></li>)}
+  </ol>
+</section>

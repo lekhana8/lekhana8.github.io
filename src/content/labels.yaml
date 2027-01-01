@@ -1,0 +1,23 @@
+menuWriting: Writing
+menuWork: Work
+menuAbout: About
+menuContact: Contact
+skip: Skip to the page
+footer: Lekhana Undela. Work samples use invented data.
+readWriting: Read my writing
+allPosts: See all posts
+goHome: Go to the home page
+email: Email me
+copyEmail: Copy email
+copied: Copied
+copyEmailFailed: Copying didn’t work. The address is {email}.
+copyCode: Copy
+copyCodeFailed: Copying didn’t work. Select the code instead.
+readingTime: "{minutes} min read"
+updated: Updated
+readNext: Read next
+draft: Draft
+firstPublished: First published on Medium
+allWork: Back to all work
+allWriting: All writing
+feed: Follow by RSS

@@ -1,0 +1,32 @@
+---
+import ArrowLink from './ArrowLink.astro';
+import Picture from './Picture.astro';
+import ProjectPicture from './ProjectPicture.astro';
+import Status from './Status.astro';
+import { caseStudyPath, getProjects, getWork } from '../lib/content';
+const projects = await getProjects();
+const { title, story } = await getWork();
+---
+<section class="work wrap section-end" id="work" aria-labelledby="work-title">
+  <h2 class="section-title arrives" id="work-title">{title}</h2>
+  {projects.map(({ id, data }, i) => (
+    <article class:list={['project', 'arrives', { 'no-picture': !data.picture }]} data-post={data.caseStudy ? id : undefined}>
+      <ProjectPicture project={data} tone={i % 2 ? 'tone-2' : 'tone-3'} />
+      <div>
+        {(data.when || data.status) && <p class="meta">{data.when}{' '}{data.status && <Status>{data.status}</Status>}</p>}
+        <h3><span data-post-title>{data.title}</span></h3>
+        <p>{data.summary}</p>
+        {data.caseStudy && <p class="project-link"><ArrowLink href={caseStudyPath(id)}>{data.linkLabel}</ArrowLink></p>}
+      </div>
+    </article>
+  ))}
+  {story && (
+    <aside class:list={['margin-story', 'arrives', { 'no-picture': !story.picture }]} aria-labelledby="work-story-title">
+      {story.picture && <div class="story-picture"><Picture folder="projects" name={story.picture} alt={story.pictureAlt!} /></div>}
+      <div>
+        <h3 id="work-story-title">{story.title}</h3>
+        <p>{story.text}</p>
+      </div>
+    </aside>
+  )}
+</section>

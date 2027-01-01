@@ -1,0 +1,20 @@
+---
+import { getLabels, getWritingPage } from '../lib/content';
+import { getPosts } from '../lib/posts';
+import ArrowLink from './ArrowLink.astro';
+import PostEntry from './PostEntry.astro';
+import Scribble from './Scribble.astro';
+const [first, ...others] = (await getPosts()).slice(0, 3);
+const { title } = await getWritingPage();
+const label = await getLabels();
+---
+{first && (
+  <Fragment>
+    <Scribble />
+    <section class="latest-posts wrap section-end" id="writing" aria-labelledby="writing-title">
+      <div class="section-head arrives"><h2 id="writing-title">{title}</h2><ArrowLink href="/writing/" class="all-posts">{label('allPosts')}</ArrowLink></div>
+      <div class="arrives"><PostEntry post={first} level={3} large /></div>
+      {others.length > 0 && <div class="entry-pair arrives">{others.map((post) => <PostEntry post={post} level={3} />)}</div>}
+    </section>
+  </Fragment>
+)}

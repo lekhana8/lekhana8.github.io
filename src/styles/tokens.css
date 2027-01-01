@@ -1,0 +1,57 @@
+/* Type, space and time. Colors live in colors.css. */
+:root {
+  /* three voices */
+  --say: Gabarito, "Gabarito Fallback", Arial, sans-serif; /* headings, menu, buttons, dates */
+  --read: Literata, "Literata Fallback", Georgia, serif; /* everything you read */
+  --hand: "Nanum Pen Script", "Nanum Fallback", "Comic Sans MS", cursive; /* the pen: notes, captions, drawings */
+
+  /* large type, grows with the window */
+  --d-name: clamp(50px, 7.2vw, 104px); /* I'm Lekhana */
+  --d-section: clamp(42px, 5.4vw, 76px); /* Writing, Work, About, Say hello, page not found */
+  --d-post: clamp(38px, 5.3vw, 76px); /* title of a post and of the case study */
+  --d-feature: clamp(38px, 4.6vw, 66px); /* newest post on the home page */
+  --d-part: clamp(34px, 4.2vw, 58px); /* parts of the case study */
+  --d-item: clamp(28px, 3.3vw, 45px); /* a project, a post in a list, the suggested post */
+  --d-small: clamp(26px, 2.7vw, 37px); /* steps, short version of About, what I learned, toy result */
+  --d-card: clamp(23px, 2vw, 29px); /* the two smaller posts on the home page */
+  --t-lead: clamp(18px, 1.6vw, 21px); /* first lines of a page */
+
+  /* text */
+  --t-15: 15px;
+  --t-16: 16px;
+  --t-17: 17px;
+  --t-18: 18px;
+  --t-19: 19px;
+  --t-21: 21px;
+  --t-24: 24px;
+  --t-26: 26px;
+  --t-28: 28px;
+  --t-32: 32px;
+  --t-36: 36px;
+
+  /* space */
+  --w: 1180px; /* widest content */
+  --pad: clamp(20px, 5vw, 64px); /* page sides */
+
+  /* time */
+  --press: 0.16s;
+  --hover: 0.2s;
+  --small: 0.3s;
+  --travel: 0.35s; /* also from page to page. Never above 0.4s: nothing can be clicked while it runs */
+  --arrive: 0.7s;
+  --out: cubic-bezier(0.16, 1, 0.3, 1); /* quick start, soft landing */
+  --inout: cubic-bezier(0.45, 0.05, 0.35, 1); /* handwriting */
+
+  /* Shiki writes these names into the page. */
+  --astro-code-foreground: var(--code-text);
+  --astro-code-background: var(--code);
+  --astro-code-token-constant: var(--code-number);
+  --astro-code-token-string: var(--code-string);
+  --astro-code-token-comment: var(--code-comment);
+  --astro-code-token-keyword: var(--code-keyword);
+  --astro-code-token-parameter: var(--code-text);
+  --astro-code-token-function: var(--code-function);
+  --astro-code-token-string-expression: var(--code-string);
+  --astro-code-token-punctuation: var(--code-text);
+  --astro-code-token-link: var(--code-string);
+}

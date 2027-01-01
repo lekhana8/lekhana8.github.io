@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Picture from '../components/Picture.astro';
+import { getLabels, getNotFound } from '../lib/content';
+import { getPosts } from '../lib/posts';
+const { metaTitle, title, text, picture, pictureAlt } = await getNotFound();
+const label = await getLabels();
+const hasPosts = (await getPosts()).length > 0;
+---
+<Base title={metaTitle} card="home" cardAlt="" missing contact="none">
+  <div class="missing">
+    <div class:list={['wrap', { alone: !picture }]}>
+      <div>
+        <h1>{title}</h1>
+        <p class="hello-text">{text}</p>
+        <div class="actions">
+          <a class="button" href="/">{label('goHome')}</a>
+          {hasPosts && <a class="button button-quiet" href="/writing/">{label('readWriting')}</a>}
+        </div>
+      </div>
+      {picture && <div class="missing-picture"><Picture folder="." name={picture} alt={pictureAlt!} /></div>}
+    </div>
+  </div>
+</Base>

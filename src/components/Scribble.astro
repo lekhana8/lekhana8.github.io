@@ -1,0 +1,9 @@
+---
+// The signature scene: a tangle that pulls straight into "aha" while the page
+// scrolls. Without script, or with reduced motion, it already says so.
+import Mark from './Mark.astro';
+---
+<div class="scribble" aria-hidden="true"><Mark name="aha" /></div>
+<script>
+  import '../scripts/scribble';
+</script>

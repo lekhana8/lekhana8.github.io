@@ -1,0 +1,18 @@
+---
+import { coverTone, getPosts, postPath, type Post } from '../lib/posts';
+import Picture from './Picture.astro';
+import PostMeta from './PostMeta.astro';
+interface Props { post: Post; level?: 2 | 3; large?: boolean }
+const { post, level = 2, large = false } = Astro.props;
+const Heading = `h${level}` as 'h2' | 'h3';
+const { title, cover, promise, summary } = post.data;
+const tone = coverTone(post, await getPosts());
+---
+<article class:list={['post-entry', { 'entry-first': large, 'no-cover': !cover }]} data-post={post.id}>
+  {cover && <span class:list={['post-cover', tone]} data-post-cover><Picture folder={`posts/${post.id}`} name={cover} alt="" width={large ? 960 : 480} widths={large ? undefined : [240, 480, 960]} sizes={large ? '(max-width: 56rem) 90vw, 38rem' : '(max-width: 40rem) 30vw, 16rem'} /></span>}
+  <div class="post-words">
+    <PostMeta post={post} />
+    <Heading><a href={postPath(post)}><span data-post-title>{title}</span></a></Heading>
+    <p>{promise ?? summary}</p>
+  </div>
+</article>

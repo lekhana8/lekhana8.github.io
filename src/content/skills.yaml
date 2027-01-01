@@ -1,0 +1,9 @@
+groups:
+  - name: "Frontend: what you see"
+    items: [Angular, TypeScript, RxJS, PrimeNG, accessibility (WCAG 2.1 AA)]
+  - name: "Backend: what runs behind it"
+    items: [Python, FastAPI, Azure SQL, MongoDB]
+  - name: AI
+    items: [Azure OpenAI (GPT-4o), structured outputs, prompt writing, output checks]
+  - name: Cloud
+    items: [Docker, Kubernetes on Azure, Azure Service Bus]
