@@ -15,8 +15,8 @@ jobs:
     if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     env:
-      # Change this to the main address once the domain works.
-      SITE_URL: https://lekhana8.github.io
+      # The address used in links, the feed, the sitemap and sharing pictures.
+      SITE_URL: https://lekhanaundela.com
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
